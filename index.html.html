@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITC Project — ANDRITZ ACP100-265.5S Performance Curves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14; --surface: #0f1520; --card: #111827; --card2: #0e1520;
+    --border: rgba(0,200,255,0.10); --border2: rgba(255,215,70,0.12); --border3: rgba(0,255,170,0.12);
+    --accent: #00c8ff; --accent2: #ffd746; --accent3: #00ffaa;
+    --text: #dde6f0; --muted: #5a6a88; --danger: #ff4466;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden; }
+  body::before {
+    content:''; position:fixed; inset:0; z-index:0;
+    background-image: linear-gradient(rgba(0,200,255,0.025) 1px,transparent 1px), linear-gradient(90deg,rgba(0,200,255,0.025) 1px,transparent 1px);
+    background-size:48px 48px; pointer-events:none;
+  }
+  nav {
+    position:sticky; top:0; z-index:200; background:rgba(8,12,20,0.95);
+    backdrop-filter:blur(14px); border-bottom:1px solid var(--border);
+    padding:0 2.5rem; height:54px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-brand { font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
+  .nav-brand span { color:var(--muted); }
+  .nav-links { display:flex; gap:2rem; }
+  .nav-links a { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--accent); }
+  .hero { position:relative; z-index:1; padding:5rem 2.5rem 3.5rem; max-width:1300px; margin:0 auto; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid rgba(0,200,255,0.22); background:rgba(0,200,255,0.06);
+    border-radius:2px; padding:5px 14px; font-family:'Space Mono',monospace;
+    font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); margin-bottom:1.8rem;
+  }
+  .hero-tag::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); animation:blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+  .hero h1 { font-size:clamp(2.2rem,5vw,4rem); font-weight:800; line-height:1.05; letter-spacing:-0.025em; color:#fff; }
+  .hero h1 em { font-style:normal; color:var(--accent); }
+  .hero-sub { font-family:'Space Mono',monospace; font-size:13px; color:var(--muted); margin-top:1rem; letter-spacing:0.06em; }
+  .hero-meta { display:flex; gap:2.5rem; flex-wrap:wrap; margin-top:2.2rem; padding-top:2rem; border-top:1px solid var(--border); }
+  .meta-item { display:flex; flex-direction:column; gap:4px; }
+  .meta-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); }
+  .meta-value { font-family:'Space Mono',monospace; font-size:15px; font-weight:700; color:var(--accent2); }
+  .tools-section { position:relative; z-index:1; padding:3rem 2.5rem 6rem; max-width:1300px; margin:0 auto; }
+  .section-heading { display:flex; align-items:center; gap:14px; margin-bottom:2.8rem; }
+  .section-heading h2 { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+  .section-heading::after { content:''; flex:1; height:1px; background:var(--border); }
+  .tools-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+  @media(max-width:900px){ .tools-grid{ grid-template-columns:1fr; } }
+  .tool-card {
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    overflow:hidden; cursor:pointer; text-decoration:none;
+    display:flex; flex-direction:column;
+    transition:border-color 0.25s,transform 0.22s,box-shadow 0.25s;
+  }
+  .tool-card:hover { border-color:rgba(0,200,255,0.45); transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,200,255,0.10); }
+  .tool-card.c2:hover { border-color:rgba(255,215,70,0.45); box-shadow:0 16px 48px rgba(255,215,70,0.08); }
+  .tool-card.c3:hover { border-color:rgba(0,255,170,0.45); box-shadow:0 16px 48px rgba(0,255,170,0.08); }
+  .card-thumb {
+    position:relative; width:100%; aspect-ratio:16/8;
+    overflow:hidden; border-bottom:1px solid var(--border); background:#090e1a;
+  }
+  .card-thumb img {
+    width:100%; height:100%; object-fit:cover; object-position:top left;
+    display:block; transition:transform 0.45s ease;
+  }
+  .tool-card:hover .card-thumb img { transform:scale(1.04); }
+  .card-thumb-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top,rgba(10,14,26,0.55) 0%,transparent 55%);
+    pointer-events:none;
+  }
+  .card-badge {
+    position:absolute; top:10px; right:10px; z-index:2;
+    font-family:'Space Mono',monospace; font-size:9px;
+    letter-spacing:0.14em; text-transform:uppercase; padding:3px 8px; border-radius:2px;
+  }
+  .badge-b { background:rgba(0,200,255,0.15); border:1px solid rgba(0,200,255,0.35); color:var(--accent); }
+  .badge-y { background:rgba(255,215,70,0.15); border:1px solid rgba(255,215,70,0.35); color:var(--accent2); }
+  .badge-g { background:rgba(0,255,170,0.15); border:1px solid rgba(0,255,170,0.35); color:var(--accent3); }
+  .card-body { padding:1.4rem 1.6rem 1.6rem; flex:1; display:flex; flex-direction:column; }
+  .card-num { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.16em; margin-bottom:0.5rem; }
+  .card-title { font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:0.5rem; line-height:1.3; }
+  .card-desc { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); line-height:1.7; flex:1; }
+  .card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--border); }
+  .card-specs { display:flex; gap:1rem; }
+  .spec { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); }
+  .spec strong { color:var(--text); }
+  .card-cta { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:5px; }
+  .c2 .card-cta { color:var(--accent2); }
+  .c3 .card-cta { color:var(--accent3); }
+  .cta-arr { transition:transform 0.2s; }
+  .tool-card:hover .cta-arr { transform:translateX(5px); }
+  .modal-overlay { display:none; position:fixed; inset:0; z-index:500; background:rgba(4,7,16,0.96); backdrop-filter:blur(8px); flex-direction:column; overflow-y:auto; }
+  .modal-overlay.open { display:flex; }
+  .modal-header { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:1rem 2rem; background:var(--surface); border-bottom:1px solid var(--border); }
+  .modal-title { font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--accent); }
+  .modal-close { background:none; border:1px solid var(--border); color:var(--text); width:32px; height:32px; border-radius:2px; cursor:pointer; font-size:15px; display:flex; align-items:center; justify-content:center; transition:background 0.15s; }
+  .modal-close:hover { background:rgba(255,255,255,0.08); }
+  .modal-body { flex:1; padding:2rem; max-width:1400px; margin:0 auto; width:100%; }
+  .tool-frame { background:var(--card2); border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .tool-frame-header { padding:0.8rem 1.4rem; background:var(--surface); border-bottom:1px solid var(--border); font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+  .d1{background:#ff5f57;} .d2{background:#febc2e;} .d3{background:#28c840;}
+  .tool-content { padding:2rem; }
+  .chart-title { font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem; }
+  .chart-title.y { color:var(--accent2); }
+  .chart-title.g { color:var(--accent3); }
+  canvas.main-canvas { display:block; background:var(--surface); border:1px solid var(--border); border-radius:4px; width:100% !important; height:460px !important; }
+  .input-row { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.2rem; align-items:flex-end; }
+  .input-group { display:flex; flex-direction:column; gap:5px; flex:1; min-width:110px; }
+  .input-group label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
+  .input-group input { background:var(--surface); border:1px solid rgba(0,200,255,0.18); border-radius:3px; padding:9px 10px; color:#fff; font-family:'Space Mono',monospace; font-size:13px; outline:none; transition:border-color 0.2s; }
+  .input-group input:focus { border-color:rgba(0,200,255,0.5); }
+  .btn-plot { background:var(--accent); color:#060d18; border:none; border-radius:3px; padding:10px 22px; font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:opacity 0.18s; }
+  .btn-plot:hover { opacity:0.82; }
+  .btn-plot.y { background:var(--accent2); }
+  .btn-clear { background:var(--danger); color:#fff; border:none; border-radius:3px; padding:10px 16px; font-family:'Space Mono',monospace; font-size:11px; font-weight:700; cursor:pointer; transition:opacity 0.18s; }
+  .btn-clear:hover { opacity:0.8; }
+  .result-box { margin-top:1rem; background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1rem 1.2rem; font-family:'Space Mono',monospace; font-size:12px; color:var(--muted); min-height:56px; line-height:2; }
+  .control-row { display:flex; gap:1.5rem; flex-wrap:wrap; margin-bottom:1.2rem; align-items:flex-start; }
+  .ctrl-block { display:flex; flex-direction:column; gap:6px; }
+  .ctrl-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+  .toggle-group { display:flex; gap:4px; flex-wrap:wrap; }
+  .tog-btn { background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:2px; padding:6px 14px; font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); cursor:pointer; transition:all 0.15s; }
+  .tog-btn.active-b { background:rgba(0,200,255,0.15); border-color:rgba(0,200,255,0.4); color:var(--accent); font-weight:700; }
+  .tog-btn.active-y { background:rgba(255,215,70,0.15); border-color:rgba(255,215,70,0.4); color:var(--accent2); font-weight:700; }
+  .tog-btn.active-g { background:rgba(0,255,170,0.15); border-color:rgba(0,255,170,0.4); color:var(--accent3); font-weight:700; }
+  .stat-strip { display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1rem; }
+  .stat-pill { background:var(--surface); border:1px solid var(--border); border-radius:2px; padding:5px 11px; font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); }
+  .stat-pill strong { color:var(--text); }
+  footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:1.5rem 2.5rem; display:flex; justify-content:space-between; align-items:center; font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); }
+  .src-tag { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); margin-top:0.6rem; text-align:right; opacity:0.6; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">ITC Project <span>/ ANDRITZ ACP100-265.5S</span></div>
+  <div class="nav-links">
+    <a href="#tools">Tools</a>
+    <a href="#" onclick="openModal('m1');return false;">Ideal Curve</a>
+    <a href="#" onclick="openModal('m2');return false;">Speed–Flow</a>
+    <a href="#" onclick="openModal('m3');return false;">Box Plot</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Performance Analysis Dashboard</div>
+  <h1>ANDRITZ <em>ACP100-265.5S</em><br>Performance Curves</h1>
+  <p class="hero-sub">ITC Project · Machine Chest Pump · Ø265 mm Impeller</p>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-label">Rated Flow</span><span class="meta-value">180 m³/h</span></div>
+    <div class="meta-item"><span class="meta-label">Rated Speed</span><span class="meta-value">1585 rpm</span></div>
+    <div class="meta-item"><span class="meta-label">Shaft Power</span><span class="meta-value">15.07 kW</span></div>
+    <div class="meta-item"><span class="meta-label">Motor Power</span><span class="meta-value">18.5 kW</span></div>
+    <div class="meta-item"><span class="meta-label">Shutoff Power</span><span class="meta-value">7.5 kW</span></div>
+    <div class="meta-item"><span class="meta-label">Analysis Period</span><span class="meta-value">Oct – Mar</span></div>
+  </div>
+</section>
+
+<section class="tools-section" id="tools">
+  <div class="section-heading"><h2>Analysis Tools</h2></div>
+  <div class="tools-grid">
+
+    <!-- CARD 1: Ideal Curve — image: final_out_3.png -->
+    <a class="tool-card" href="#" onclick="openModal('m1');return false;">
+      <div class="card-thumb">
+        <img src="final_out_3.png" alt="Ideal Curve — Shaft Power vs Flow">
+        <div class="card-thumb-overlay"></div>
+        <span class="card-badge badge-b">Interactive</span>
+      </div>
+      <div class="card-body">
+        <div class="card-num">01 / 03</div>
+        <div class="card-title">Ideal Curve — Shaft Power vs Flow</div>
+        <div class="card-desc">Shaft power vs flow at 1585 rpm. Plot operating points and evaluate zone classification (Normal / Overload / Above Max).</div>
+        <div class="card-footer">
+          <div class="card-specs">
+            <div class="spec"><strong>P₂</strong> shaft power</div>
+            <div class="spec"><strong>Q</strong> 0–270 m³/h</div>
+          </div>
+          <span class="card-cta">Open <span class="cta-arr">→</span></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- CARD 2: Speed vs Flow — image: speedvsflow.png -->
+    <a class="tool-card c2" href="#" onclick="openModal('m2');return false;">
+      <div class="card-thumb">
+        <img src="speedvsflow.png" alt="Ideal Curve — Speed vs Flow">
+        <div class="card-thumb-overlay"></div>
+        <span class="card-badge badge-y">Affinity Law</span>
+      </div>
+      <div class="card-body">
+        <div class="card-num">02 / 03</div>
+        <div class="card-title">Ideal Curve — Speed vs Flow</div>
+        <div class="card-desc">Speed–flow affinity locus (N ∝ Q) at rated conditions. Plot operating points, check deviation from ideal locus and classify on/off-locus status.</div>
+        <div class="card-footer">
+          <div class="card-specs">
+            <div class="spec"><strong>N</strong> speed rpm</div>
+            <div class="spec"><strong>Q</strong> 0–270 m³/h</div>
+          </div>
+          <span class="card-cta">Open <span class="cta-arr">→</span></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- CARD 3: Box Plot — image: box_plot.png -->
+    <a class="tool-card c3" href="#" onclick="openModal('m3');return false;">
+      <div class="card-thumb">
+        <img src="box_plot.png" alt="Box Plot — Flow and Current Distribution">
+        <div class="card-thumb-overlay"></div>
+        <span class="card-badge badge-g">Distribution</span>
+      </div>
+      <div class="card-body">
+        <div class="card-num">03 / 03</div>
+        <div class="card-title">Box Plot — Flow & Current vs Month</div>
+        <div class="card-desc">Statistical distribution of flow and current per month by speed bin. Visualise spread, IQR, outliers and medians side by side across 6 months.</div>
+        <div class="card-footer">
+          <div class="card-specs">
+            <div class="spec"><strong>IQR</strong> spread</div>
+            <div class="spec"><strong>11</strong> speed bins</div>
+          </div>
+          <span class="card-cta">Open <span class="cta-arr">→</span></span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ══ MODAL 1: Shaft Power vs Flow ══ -->
+<div id="m1" class="modal-overlay">
+  <div class="modal-header">
+    <span class="modal-title">ANDRITZ ACP100-265.5S · Ideal Curve · Shaft Power – Flow @ 1585 rpm</span>
+    <button class="modal-close" onclick="closeModal('m1')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tool-frame">
+      <div class="tool-frame-header">
+        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        &nbsp;Shaft Power vs Flow — Interactive Plotter
+      </div>
+      <div class="tool-content">
+        <div class="chart-title">Shaft Power P₂ vs Flow Q @ 1585 rpm</div>
+        <canvas id="c1" class="main-canvas"></canvas>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Flow Q [m³/h]</label>
+            <input type="number" id="i1q" value="180" min="0" max="270" step="1">
+          </div>
+          <div class="input-group">
+            <label>Shaft Power P [kW]</label>
+            <input type="number" id="i1p" value="15.07" min="0" step="0.01">
+          </div>
+          <div class="input-group" style="max-width:100px">
+            <label>Label</label>
+            <input type="text" id="i1l" value="OP1" maxlength="8">
+          </div>
+          <button class="btn-plot" onclick="p1Plot()">▶ Plot</button>
+          <button class="btn-clear" onclick="p1Clear()">✕ Clear</button>
+        </div>
+        <div class="result-box" id="r1">Results will appear here after plotting a point.</div>
+        <div class="src-tag">Source: IDEAL_CURVE.py · Pump datasheet @ 1585 rpm</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL 2: Speed vs Flow ══ -->
+<div id="m2" class="modal-overlay">
+  <div class="modal-header">
+    <span class="modal-title" style="color:var(--accent2)">ANDRITZ ACP100-265.5S · Speed – Flow · Affinity Law N ∝ Q</span>
+    <button class="modal-close" onclick="closeModal('m2')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tool-frame">
+      <div class="tool-frame-header">
+        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        &nbsp;Speed vs Flow — Affinity Law Locus — Interactive Plotter
+      </div>
+      <div class="tool-content">
+        <div class="chart-title y">Speed N vs Flow Q  (Affinity Law: N ∝ Q)</div>
+        <canvas id="c2" class="main-canvas"></canvas>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Flow Q [m³/h]</label>
+            <input type="number" id="i2q" value="180" min="0" max="270" step="1">
+          </div>
+          <div class="input-group">
+            <label>Speed N [rpm]</label>
+            <input type="number" id="i2n" value="1585" min="0" step="1">
+          </div>
+          <div class="input-group" style="max-width:100px">
+            <label>Label</label>
+            <input type="text" id="i2l" value="OP1" maxlength="8">
+          </div>
+          <button class="btn-plot y" onclick="p2Plot()">▶ Plot</button>
+          <button class="btn-clear" onclick="p2Clear()">✕ Clear</button>
+        </div>
+        <div class="result-box" id="r2">Results will appear here after plotting a point.</div>
+        <div class="src-tag">Source: IDEAL_CURVE_2.py · Affinity Law N ∝ Q</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL 3: Box Plot ══ -->
+<div id="m3" class="modal-overlay">
+  <div class="modal-header">
+    <span class="modal-title" style="color:var(--accent3)">ANDRITZ ACP100-265.5S · Box Plot of Flow & Motor Current by Month</span>
+    <button class="modal-close" onclick="closeModal('m3')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tool-frame">
+      <div class="tool-frame-header">
+        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        &nbsp;Monthly Flow & Current Distribution — Speed Bin Analysis
+      </div>
+      <div class="tool-content">
+        <div class="chart-title g">Monthly Flow & Current Distribution</div>
+        <div class="control-row">
+          <div class="ctrl-block">
+            <span class="ctrl-label">Consistency</span>
+            <div class="toggle-group" id="cons-tog">
+              <button class="tog-btn active-g" onclick="setCons('lt',this)">&lt; 4%</button>
+              <button class="tog-btn" onclick="setCons('gt',this)">&gt; 4%</button>
+            </div>
+          </div>
+          <div class="ctrl-block">
+            <span class="ctrl-label">Speed Bin</span>
+            <div class="toggle-group" id="bin-tog" style="flex-wrap:wrap;max-width:680px;"></div>
+          </div>
+        </div>
+        <canvas id="c3" class="main-canvas" style="height:480px !important;"></canvas>
+        <div class="stat-strip">
+          <div class="stat-pill">Flow Median: <strong id="b-fm">—</strong></div>
+          <div class="stat-pill">Flow IQR: <strong id="b-fi">—</strong></div>
+          <div class="stat-pill">Flow Outliers: <strong id="b-fo">—</strong></div>
+          <div class="stat-pill">Curr Median: <strong id="b-cm">—</strong></div>
+          <div class="stat-pill">Curr IQR: <strong id="b-ci">—</strong></div>
+          <div class="stat-pill">Curr Outliers: <strong id="b-co">—</strong></div>
+        </div>
+        <div class="src-tag">Source: phase_20.py · Theoretical data (affinity law + monthly avg current)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>ITC Project · Machine Chest Pump · ANDRITZ ACP100-265.5S</span>
+  <span>Ø265 mm · 1585 rpm · 18.5 kW Motor</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ── MODAL ──
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+  if(id==='m1'&&!window._m1){initChart1();window._m1=true;}
+  if(id==='m2'&&!window._m2){initChart2();window._m2=true;}
+  if(id==='m3'&&!window._m3){initChart3();window._m3=true;}
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+    document.body.style.overflow='';
+  }
+});
+
+// ── CONSTANTS ──
+var MONTHS=['Oct','Nov','Dec','Jan','Feb','Mar'];
+var MONTH_COLORS=['#e6f542','#42f5a7','#42a7f5','#f542a7','#f5a742','#a742f5'];
+var SPEED_BINS=[[1,1280,1300],[2,1300,1320],[3,1320,1340],[4,1340,1360],[5,1360,1380],[6,1380,1400],[7,1400,1420],[8,1420,1440],[9,1440,1460],[10,1460,1480],[11,1480,1500]];
+var RATED_SPEED=1585,RATED_FLOW=3000;
+var AVG_CURR={Oct:20.90,Nov:20.83,Dec:21.48,Jan:20.97,Feb:20.45,Mar:20.89};
+var P_SHUTOFF=7.5,B=0.04098,A=5.97e-6,P_MOTOR=18.5,P_MAX=19.55;
+var Q_RATED=180,N_RATED=1585;
+var OP_COLS=["#ffd746","#ff6eb4","#aaffaa","#ff9944","#bb86fc","#00ffaa","#ff5555","#55ffff"];
+function pCurve(q){return P_SHUTOFF+B*q+A*q*q;}
+
+// ── CHART 1: Shaft Power vs Flow ──
+var ch1=null,op1=[],oi1=0;
+function initChart1(){
+  var pts=[];
+  for(var i=0;i<=300;i++){var q=i*270/300;pts.push({x:q,y:pCurve(q)});}
+  ch1=new Chart(document.getElementById('c1').getContext('2d'),{
+    type:'line',
+    data:{datasets:[
+      {label:'Shaft Power P₂ @ 1585 rpm',data:pts,borderColor:'#00c8ff',borderWidth:3,pointRadius:0,fill:false,tension:0.3,order:10},
+      {label:'Motor Power (18.5 kW)',data:[{x:0,y:18.5},{x:270,y:18.5}],borderColor:'#ffaa00',borderWidth:1.5,borderDash:[6,4],pointRadius:0,fill:false,order:9},
+      {label:'P_max (19.55 kW)',data:[{x:0,y:19.55},{x:270,y:19.55}],borderColor:'#ff4466',borderWidth:1.5,borderDash:[3,3],pointRadius:0,fill:false,order:8}
+    ]},
+    options:{
+      animation:false,responsive:true,maintainAspectRatio:false,
+      scales:{
+        x:{type:'linear',min:0,max:270,ticks:{color:'#aaa',stepSize:30},grid:{color:'rgba(80,100,140,0.22)'},title:{display:true,text:'Flow  Q  [m³/h]',color:'#ccc',font:{family:'Space Mono'}}},
+        y:{min:0,max:23,ticks:{color:'#aaa',stepSize:2},grid:{color:'rgba(80,100,140,0.22)'},title:{display:true,text:'Shaft Power  P₂  [kW]',color:'#ccc',font:{family:'Space Mono'}}}
+      },
+      plugins:{
+        legend:{labels:{color:'#ccc',font:{family:'Space Mono',size:10}}},
+        tooltip:{callbacks:{label:c=>' Q='+c.parsed.x.toFixed(1)+' m³/h  P='+c.parsed.y.toFixed(2)+' kW'}}
+      }
+    }
+  });
+}
+function p1Plot(){
+  var q=parseFloat(document.getElementById('i1q').value);
+  var p=parseFloat(document.getElementById('i1p').value);
+  var lbl=document.getElementById('i1l').value.trim()||('OP'+(op1.length+1));
+  if(isNaN(q)||isNaN(p)||q<0||p<0){document.getElementById('r1').innerHTML='<span style="color:#ff4466">⚠ Invalid input.</span>';return;}
+  var col=OP_COLS[oi1%OP_COLS.length];oi1++;
+  var pC=pCurve(q),dP=p-pC,sign=dP>=0?'+':'';
+  var zone,zc;
+  if(p>P_MAX){zone='🔴 ABOVE MAX';zc='#ff3333';}
+  else if(p>P_MOTOR){zone='🟠 OVERLOAD';zc='#ffaa00';}
+  else{zone='🟢 NORMAL';zc='#aaffaa';}
+  ch1.data.datasets.push({label:lbl,data:[{x:q,y:p}],backgroundColor:col,borderColor:'#fff',borderWidth:1.5,pointRadius:10,type:'scatter',order:1});
+  ch1.update();
+  op1.push({q,p,lbl,col});
+  document.getElementById('i1l').value='OP'+(op1.length+1);
+  document.getElementById('r1').innerHTML=
+    '<span style="color:'+col+'"><strong>'+lbl+'</strong></span>  ·  '+
+    'Q = '+q.toFixed(1)+' m³/h  ·  P_input = '+p.toFixed(2)+' kW  ·  P_curve = '+pC.toFixed(2)+' kW  ·  ΔP = '+sign+dP.toFixed(2)+' kW<br>'+
+    'Zone: <strong style="color:'+zc+'">'+zone+'</strong>  ·  Points plotted: '+op1.length;
+}
+function p1Clear(){
+  if(!ch1)return;
+  ch1.data.datasets=ch1.data.datasets.filter((_,i)=>i<3);
+  ch1.update();op1=[];oi1=0;
+  document.getElementById('r1').innerHTML='<span style="color:#666">Cleared.</span>';
+  document.getElementById('i1l').value='OP1';
+}
+
+// ── CHART 2: Speed vs Flow (Affinity Law) ──
+var ch2=null,op2=[],oi2=0;
+function initChart2(){
+  var pts=[];
+  for(var i=0;i<=300;i++){var q=i*(Q_RATED*1.5)/300;pts.push({x:q,y:N_RATED*(q/Q_RATED)});}
+  ch2=new Chart(document.getElementById('c2').getContext('2d'),{
+    type:'line',
+    data:{datasets:[{label:'Speed locus  N ∝ Q  (affinity law)',data:pts,borderColor:'#ffd746',borderWidth:3,pointRadius:0,fill:false,tension:0.01}]},
+    options:{
+      animation:false,responsive:true,maintainAspectRatio:false,
+      scales:{
+        x:{type:'linear',min:0,max:270,ticks:{color:'#aaa',stepSize:30},grid:{color:'rgba(80,100,140,0.22)'},title:{display:true,text:'Flow  Q  [m³/h]',color:'#ccc',font:{family:'Space Mono'}}},
+        y:{min:0,max:Math.ceil(N_RATED*1.15/200)*200,ticks:{color:'#aaa',stepSize:200},grid:{color:'rgba(80,100,140,0.22)'},title:{display:true,text:'Speed  N  [rpm]',color:'#ccc',font:{family:'Space Mono'}}}
+      },
+      plugins:{
+        legend:{labels:{color:'#ccc',font:{family:'Space Mono',size:10}}},
+        tooltip:{callbacks:{label:c=>' Q='+c.parsed.x.toFixed(1)+' m³/h  N='+c.parsed.y.toFixed(0)+' rpm'}}
+      }
+    }
+  });
+}
+function p2Plot(){
+  var q=parseFloat(document.getElementById('i2q').value);
+  var n=parseFloat(document.getElementById('i2n').value);
+  var lbl=document.getElementById('i2l').value.trim()||('OP'+(op2.length+1));
+  if(isNaN(q)||isNaN(n)||q<0||n<0){document.getElementById('r2').innerHTML='<span style="color:#ff4466">⚠ Invalid input.</span>';return;}
+  var col=OP_COLS[oi2%OP_COLS.length];oi2++;
+  var nAff=N_RATED*(q/Q_RATED),dN=n-nAff,sign=dN>=0?'+':'';
+  var onLocus=Math.abs(dN)<20;
+  var status=onLocus?'✔ On locus':'⚠ Off locus ('+sign+dN.toFixed(0)+' rpm)';
+  var zc=onLocus?'#aaffaa':'#ffaa44';
+  ch2.data.datasets.push({label:lbl,data:[{x:q,y:n}],backgroundColor:col,borderColor:'#fff',borderWidth:1.5,pointRadius:10,type:'scatter'});
+  ch2.update();
+  op2.push({q,n,lbl,col});
+  document.getElementById('i2l').value='OP'+(op2.length+1);
+  document.getElementById('r2').innerHTML=
+    '<span style="color:'+col+'"><strong>'+lbl+'</strong></span>  ·  '+
+    'Q = '+q.toFixed(1)+' m³/h  ·  N = '+n.toFixed(0)+' rpm  ·  N_aff = '+nAff.toFixed(0)+' rpm<br>'+
+    'Status: <strong style="color:'+zc+'">'+status+'</strong>  ·  Points: '+op2.length;
+}
+function p2Clear(){
+  if(!ch2)return;
+  ch2.data.datasets=ch2.data.datasets.filter((_,i)=>i===0);
+  ch2.update();op2=[];oi2=0;
+  document.getElementById('r2').innerHTML='<span style="color:#666">Cleared.</span>';
+  document.getElementById('i2l').value='OP1';
+}
+
+// ── CHART 3: Box Plot ──
+var ch3=null,bState={cons:'lt',bin:6};
+function seededR(s){var x=Math.sin(s+1)*10000;return x-Math.floor(x);}
+function makeDist(mean,std,n,seed){
+  var v=[];
+  for(var i=0;i<n;i++){
+    var u=seededR(seed*100+i*2)||0.001,w=seededR(seed*100+i*2+1);
+    var z=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*w);
+    v.push(mean+z*std);
+  }
+  return v;
+}
+function boxStat(arr){
+  var s=[...arr].filter(v=>!isNaN(v)&&isFinite(v)).sort((a,b)=>a-b);
+  if(!s.length)return{min:0,q1:0,med:0,q3:0,max:0,outliers:[],iqr:0};
+  var q1=s[Math.floor(s.length*0.25)],med=s[Math.floor(s.length*0.5)],q3=s[Math.floor(s.length*0.75)];
+  var iqr=q3-q1,lo=q1-1.5*iqr,hi=q3+1.5*iqr;
+  var inn=s.filter(v=>v>=lo&&v<=hi);
+  return{min:inn[0]||q1,q1,med,q3,max:inn[inn.length-1]||q3,outliers:s.filter(v=>v<lo||v>hi),iqr:parseFloat(iqr.toFixed(2))};
+}
+function getMonthData(cons,binIdx){
+  var b=SPEED_BINS[binIdx],lo=b[1],hi=b[2],res=[];
+  for(var mi=0;mi<MONTHS.length;mi++){
+    var m=MONTHS[mi],spd=cons==='lt'?lo:hi;
+    var fMean=RATED_FLOW*(spd/RATED_SPEED)*(cons==='lt'?0.99:1.01);
+    var cMean=AVG_CURR[m]+(spd/RATED_SPEED-0.95)*1.2;
+    var seed=binIdx*17+mi*7+(cons==='lt'?0:100);
+    res.push({flows:makeDist(fMean,fMean*0.05,30,seed),currs:makeDist(cMean,cMean*0.015,30,seed+50)});
+  }
+  return res;
+}
+var boxPlugin={
+  id:'boxes',
+  beforeDatasetsDraw:function(chart){
+    var ctx=chart.ctx,ds=chart.data.datasets;
+    if(!ds||!ds[0]||!ds[0]._bd)return;
+    var xs=chart.scales.x,yF=chart.scales.y,yC=chart.scales.y2;
+    ds.forEach(function(d){
+      if(!d._bd)return;
+      var isF=(d._axis==='y'),ys=isF?yF:yC,c=d._c,bw=22,off=isF?-13:13;
+      d._bd.forEach(function(b,i){
+        var xp=xs.getPixelForValue(i)+off;
+        ctx.save();ctx.strokeStyle=c;ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.moveTo(xp,ys.getPixelForValue(b.min));ctx.lineTo(xp,ys.getPixelForValue(b.q1));ctx.stroke();
+        ctx.beginPath();ctx.moveTo(xp,ys.getPixelForValue(b.q3));ctx.lineTo(xp,ys.getPixelForValue(b.max));ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(xp-5,ys.getPixelForValue(b.min));ctx.lineTo(xp+5,ys.getPixelForValue(b.min));
+        ctx.moveTo(xp-5,ys.getPixelForValue(b.max));ctx.lineTo(xp+5,ys.getPixelForValue(b.max));
+        ctx.stroke();
+        var bT=ys.getPixelForValue(b.q3),bB=ys.getPixelForValue(b.q1);
+        ctx.fillStyle=c+'55';ctx.fillRect(xp-bw/2,bT,bw,bB-bT);ctx.strokeRect(xp-bw/2,bT,bw,bB-bT);
+        ctx.beginPath();ctx.strokeStyle='#fff';ctx.lineWidth=2.2;
+        ctx.moveTo(xp-bw/2,ys.getPixelForValue(b.med));ctx.lineTo(xp+bw/2,ys.getPixelForValue(b.med));ctx.stroke();
+        ctx.fillStyle=c;
+        b.outliers.forEach(function(ov){ctx.beginPath();ctx.arc(xp,ys.getPixelForValue(ov),3.5,0,Math.PI*2);ctx.fill();});
+        ctx.restore();
+      });
+    });
+  }
+};
+Chart.register(boxPlugin);
+
+function initChart3(){
+  var tog=document.getElementById('bin-tog');tog.innerHTML='';
+  SPEED_BINS.forEach(function(b,i){
+    var btn=document.createElement('button');
+    btn.className='tog-btn'+(i===bState.bin?' active-g':'');
+    btn.textContent=b[1]+'–'+b[2];
+    btn.onclick=function(){
+      document.querySelectorAll('#bin-tog .tog-btn').forEach(x=>x.classList.remove('active-g'));
+      btn.classList.add('active-g');bState.bin=i;redrawBox();
+    };
+    tog.appendChild(btn);
+  });
+  ch3=new Chart(document.getElementById('c3').getContext('2d'),{
+    type:'scatter',data:{datasets:[]},
+    options:{
+      animation:{duration:250},responsive:true,maintainAspectRatio:false,
+      scales:{
+        x:{type:'linear',min:-0.5,max:5.5,ticks:{color:'#ccc',font:{family:'Space Mono',size:11,weight:'bold'},callback:function(v){return MONTHS[Math.round(v)]||'';}},grid:{color:'rgba(80,100,140,0.18)'}},
+        y:{type:'linear',position:'left',ticks:{color:'#00ffaa',font:{family:'Space Mono',size:10}},grid:{color:'rgba(80,100,140,0.15)'},title:{display:true,text:'Flow Q [LPM]',color:'#00ffaa',font:{family:'Space Mono'}}},
+        y2:{type:'linear',position:'right',ticks:{color:'#ff6b35',font:{family:'Space Mono',size:10}},grid:{display:false},title:{display:true,text:'Motor Current [A]',color:'#ff6b35',font:{family:'Space Mono'}}}
+      },
+      plugins:{legend:{labels:{color:'#ccc',font:{family:'Space Mono',size:11}}},tooltip:{enabled:false}}
+    }
+  });
+  redrawBox();
+}
+function setCons(key,btn){
+  document.querySelectorAll('#cons-tog .tog-btn').forEach(x=>x.classList.remove('active-g'));
+  btn.classList.add('active-g');bState.cons=key;redrawBox();
+}
+function redrawBox(){
+  if(!ch3)return;
+  var md=getMonthData(bState.cons,bState.bin);
+  var fC=bState.cons==='lt'?'#00ffaa':'#ffdd44';
+  var fBoxes=[],cBoxes=[],allFO=0,allCO=0,fMeds=[],cMeds=[],fIqrs=[],cIqrs=[];
+  md.forEach(function(d){
+    var fs=boxStat(d.flows),cs=boxStat(d.currs);
+    fBoxes.push(fs);cBoxes.push(cs);
+    allFO+=fs.outliers.length;allCO+=cs.outliers.length;
+    fMeds.push(fs.med);cMeds.push(cs.med);fIqrs.push(fs.iqr);cIqrs.push(cs.iqr);
+  });
+  var allF=md.flatMap(d=>d.flows).filter(v=>!isNaN(v)&&isFinite(v));
+  var allC=md.flatMap(d=>d.currs).filter(v=>!isNaN(v)&&isFinite(v));
+  var fMin=Math.min(...allF),fMax=Math.max(...allF),cMin=Math.min(...allC),cMax=Math.max(...allC);
+  var fPad=(fMax-fMin)*0.45||60,cPad=(cMax-cMin)*0.45||0.5;
+  ch3.options.scales.y.min=Math.floor(fMin-fPad);
+  ch3.options.scales.y.max=Math.ceil(fMax+fPad);
+  ch3.options.scales.y2.min=parseFloat((cMin-cPad).toFixed(2));
+  ch3.options.scales.y2.max=parseFloat((cMax+cPad).toFixed(2));
+  ch3.data.datasets=[
+    {label:'Flow (LPM) Distribution',data:fBoxes.map((b,i)=>({x:i,y:b.med})),pointRadius:0,pointHoverRadius:0,backgroundColor:'transparent',borderColor:'transparent',yAxisID:'y',_bd:fBoxes,_axis:'y',_c:fC},
+    {label:'Current (A) Distribution',data:cBoxes.map((b,i)=>({x:i,y:b.med})),pointRadius:0,pointHoverRadius:0,backgroundColor:'transparent',borderColor:'transparent',yAxisID:'y2',_bd:cBoxes,_axis:'y2',_c:'#ff6b35'}
+  ];
+  ch3.update();
+  var fMedA=fMeds.reduce((a,x)=>a+x,0)/fMeds.length;
+  var cMedA=cMeds.reduce((a,x)=>a+x,0)/cMeds.length;
+  var fIqrA=fIqrs.reduce((a,x)=>a+x,0)/fIqrs.length;
+  var cIqrA=cIqrs.reduce((a,x)=>a+x,0)/cIqrs.length;
+  document.getElementById('b-fm').textContent=Math.round(fMedA)+' LPM';
+  document.getElementById('b-fi').textContent=Math.round(fIqrA)+' LPM';
+  document.getElementById('b-fo').textContent=allFO;
+  document.getElementById('b-cm').textContent=cMedA.toFixed(2)+'A';
+  document.getElementById('b-ci').textContent=cIqrA.toFixed(3)+'A';
+  document.getElementById('b-co').textContent=allCO;
+}
+</script>
+</body>
+</html>
